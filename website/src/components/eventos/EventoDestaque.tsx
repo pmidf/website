@@ -49,7 +49,7 @@ export function EventoDestaque() {
 
             <div className="mt-2 flex flex-wrap gap-[14px]">
               <Botao href={EVENTO_DESTAQUE.inscricaoHref} external variante="branco">
-                Inscreva-se no Sympla
+                {EVENTO_DESTAQUE.ctaLabel}
               </Botao>
             </div>
           </div>

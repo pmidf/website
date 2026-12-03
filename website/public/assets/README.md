@@ -66,6 +66,7 @@ public/assets/
     │   ├── lucelino-de-sousa.webp                  Diretoria · Certificação · recortada por dentro do círculo original
     │   ├── wanda-marques.webp                      Diretoria · Projetos Sociais
     │   ├── ana-sometes.webp                        Diretoria · Student Club
+    │   ├── hugo-de-melo.webp                       Diretoria · Student Club
     │   ├── lilian-campos.webp                      Comitê de Governo · liderança
     │   ├── regina-de-lima-cavalcante.webp          Comitê de Governo
     │   ├── thaciana-cerqueira.webp                 Comitê de Governo

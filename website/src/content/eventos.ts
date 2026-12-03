@@ -80,8 +80,17 @@ export const EVENTOS_OCULTOS: string[] = [
  * Banner "Evento em destaque" no topo de `/eventos`.
  *
  * `oculto: true` tira o banner do ar e guarda o conteúdo: a agenda sobe para o
- * lugar dele. Para reativar (Summit 2027), atualize título, data, local,
- * descrição e link e apague a linha `oculto`, ou troque para `false`.
+ * lugar dele. Para trocar o evento, atualize todos os campos — inclusive
+ * `ctaLabel`, que diz onde a inscrição acontece (Sympla, site do PMI…).
+ *
+ * Hoje: PMI Global Summit Series Brasília, evento do PMI global que não passa
+ * pelo Sympla e por isso não aparece na agenda abaixo. Dados conferidos na
+ * página oficial (events.pmi.org) em 03/12/2026: 28 e 29/04/2027, Brasília;
+ * o local exato ainda não foi divulgado. O preço promocional vale até
+ * 17/01/2027 — depois disso, tirar a última frase da `descricao`.
+ *
+ * O texto do Summit 2026, que ocupava este banner, está no histórico do git
+ * (commit aecbaa8) para reaproveitar no Summit 2027.
  */
 export const EVENTO_DESTAQUE: {
   oculto?: boolean;
@@ -89,16 +98,16 @@ export const EVENTO_DESTAQUE: {
   titulo: string;
   meta: string;
   descricao: string;
+  ctaLabel: string;
   inscricaoHref: string;
 } = {
-  // Edição realizada. Guardado para o Summit 2027.
-  oculto: true,
   chip: "Evento em destaque",
-  titulo: "PMI-DF Summit 2026",
-  meta: "09 a 11 de novembro de 2026 · Monumental Eventos, Brasília — DF",
+  titulo: "PMI® Global Summit Series Brasília",
+  meta: "28 e 29 de abril de 2027 · Brasília — DF",
   descricao:
-    "O maior encontro de gerenciamento de projetos do Distrito Federal. Três dias de palestras, painéis e networking com profissionais, estudantes e empresas.",
-  inscricaoHref: "https://www.sympla.com.br/evento/pmi-df-summit-2026/3199543",
+    "A série global de eventos do PMI chega a Brasília: dois dias de palestras principais, sessões simultâneas, área de exposição e networking com a comunidade de gerenciamento de projetos. Inscrições abertas, com preço promocional até 17 de janeiro.",
+  ctaLabel: "Inscreva-se no site do PMI",
+  inscricaoHref: "https://events.pmi.org/flow/pmi/gssbrasilia27/landing/page/home",
 };
 
 export const PASSOS: PassoInscricao[] = [

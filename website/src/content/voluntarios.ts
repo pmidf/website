@@ -16,7 +16,7 @@ import type { AreaDiretoria, Conselho, MembroComiteGoverno, MembroEquipe, Posica
  *   "EM BREVE" viram vagas abertas (`pessoa` ausente) — nenhum nome inventado.
  *   As "Posições eleitas" da legenda são Matheus, Ana, Cristina e Robério.
  * - **Conselhos**: composição informada pela gestão em dez/2026 (Fiscal com
- *   três membros, Consultivo com dois). Robério é a posição eleita.
+ *   três membros, todos eleitos; Consultivo com quatro).
  * - **Comitê de Governo**: da planilha "Cadastro dos Membros do Comitê"
  *   (membros ativos). Só nome, cargo e órgão vêm para cá; telefone e e-mail da
  *   planilha não são publicados. Cargo vazio na planilha fica vazio aqui.
@@ -202,7 +202,16 @@ export const AREAS: AreaDiretoria[] = [
         linkedin: "https://www.linkedin.com/in/sometes/",
       },
     },
-    adjuntos: [{ cargo: "Vice-presidente" }],
+    adjuntos: [
+      {
+        cargo: "Vice-presidente",
+        pessoa: {
+          nome: "Hugo de Melo",
+          foto: assets.voluntarios.hugoDeMelo,
+          linkedin: "https://www.linkedin.com/in/melo-hugo/",
+        },
+      },
+    ],
     rotuloAdjuntos: "Vice-presidência",
     studentClub: true,
   },
@@ -223,8 +232,8 @@ export const CONSELHOS: Conselho[] = [
     descricao: "Acompanha as contas do capítulo e a prestação de contas de cada gestão.",
     membros: [
       { nome: "Robério Santos", eleita: true },
-      { nome: "Teotonio Freitag" },
-      { nome: "Luiz Carlos" },
+      { nome: "Teotonio Freitag", eleita: true },
+      { nome: "Luiz Carlos", eleita: true },
     ],
   },
   {
@@ -238,6 +247,8 @@ export const CONSELHOS: Conselho[] = [
         foto: assets.dgpis2026.nathaliaTatagiba,
         linkedin: "https://www.linkedin.com/in/nathaliatatagiba",
       },
+      { nome: "Giuseppe Janino" },
+      { nome: "Rodrigo Loureiro" },
     ],
   },
 ];
@@ -418,8 +429,22 @@ export const TOTAIS = {
 
 export const TOTAL_PESSOAS = TOTAIS.diretoria + TOTAIS.conselho + TOTAIS.comite;
 
-/** Todas as pessoas, para o mosaico do Hero (na ordem da página). */
-export const TODAS_AS_PESSOAS: { pessoa: MembroEquipe; secao: SecaoId }[] = [
+/**
+ * Trocas de lugar que valem só para o mosaico do Hero.
+ *
+ * O tamanho de cada bolinha vem da posição dela na lista (`TAMANHOS`, em
+ * `components/voluntarios/Hero.tsx`), e a lista segue a ordem da página.
+ * Trocar duas pessoas de lugar aqui muda quem ganha destaque no mosaico sem
+ * mexer na ordem das seções. Nome que não existir quebra o build, de
+ * propósito: melhor um erro claro que uma troca ignorada em silêncio.
+ */
+const TROCAS_NO_MOSAICO: [string, string][] = [
+  // A vice-presidente na bolinha maior da primeira fileira.
+  ["Vitor Feijó", "Ana Lima"],
+];
+
+/** Todas as pessoas, na ordem da página. */
+const pessoasEmOrdem: { pessoa: MembroEquipe; secao: SecaoId }[] = [
   ...ocupadas(posicoesDiretoria).map((p) => ({
     pessoa: p.pessoa!,
     secao: "diretoria" as const,
@@ -433,6 +458,18 @@ export const TODAS_AS_PESSOAS: { pessoa: MembroEquipe; secao: SecaoId }[] = [
     secao: "comite-de-governo" as const,
   })),
 ];
+
+/** Todas as pessoas, para o mosaico do Hero: a ordem da página, com as trocas acima. */
+export const TODAS_AS_PESSOAS = TROCAS_NO_MOSAICO.reduce((lista, [nomeA, nomeB]) => {
+  const a = lista.findIndex((item) => item.pessoa.nome === nomeA);
+  const b = lista.findIndex((item) => item.pessoa.nome === nomeB);
+  if (a < 0 || b < 0) {
+    throw new Error(`TROCAS_NO_MOSAICO: "${a < 0 ? nomeA : nomeB}" não está na equipe.`);
+  }
+  const trocada = [...lista];
+  [trocada[a], trocada[b]] = [trocada[b], trocada[a]];
+  return trocada;
+}, pessoasEmOrdem);
 
 /* --- Navegação entre seções ----------------------------------------------- */
 

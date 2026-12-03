@@ -43,6 +43,24 @@ const TODOS_OS_BANNERS: BannerDestaque[] = [
     deco: { src: assets.formas.circuloCiano, classe: "w-[190px] xl:w-[230px]" },
   },
   {
+    // Evento do PMI global, fora do Sympla. Dados da página oficial
+    // (events.pmi.org), conferidos em 03/12/2026. Logo depois do DGPIS: quando
+    // ele sair do ar (15/12), este vira o primeiro slide. O preço promocional
+    // vale até 17/01/2027 — depois, tirar a última frase da descrição.
+    id: "gss-brasilia-2027",
+    titulo: "PMI® Global Summit Series Brasília",
+    descricao:
+      "A série global de eventos do PMI chega a Brasília: dois dias de palestras principais, sessões simultâneas, área de exposição e networking. Inscrições abertas, com preço promocional até 17 de janeiro.",
+    destaque: "28 e 29 de abril de 2027 · Brasília/DF",
+    ctaLabel: "Garanta sua vaga",
+    ctaHref: "https://events.pmi.org/flow/pmi/gssbrasilia27/landing/page/home",
+    ctaExterno: true,
+    ctaVariante: "claro",
+    // Azul-petróleo dos cards "Online" da página Eventos.
+    fundo: "bg-[linear-gradient(110deg,#012029_0%,#00799E_100%)]",
+    deco: { src: assets.formas.trianguloLaranja, classe: "w-[190px] xl:w-[230px]" },
+  },
+  {
     id: "certificacoes",
     titulo: "Nossas certificações",
     descricao:

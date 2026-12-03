@@ -150,6 +150,7 @@ export const assets = {
     lucelinoDeSousa: "/assets/paginas/voluntarios/lucelino-de-sousa.webp",
     wandaMarques: "/assets/paginas/voluntarios/wanda-marques.webp",
     anaSometes: "/assets/paginas/voluntarios/ana-sometes.webp",
+    hugoDeMelo: "/assets/paginas/voluntarios/hugo-de-melo.webp",
     // Comitê de Governo
     lilianCampos: "/assets/paginas/voluntarios/lilian-campos.webp",
     reginaDeLimaCavalcante: "/assets/paginas/voluntarios/regina-de-lima-cavalcante.webp",
