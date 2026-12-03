@@ -157,8 +157,8 @@ export const DIRETORIA = {
   },
   rodapeTexto:
     "O organograma mostra os cargos. Por trás de cada um há uma pessoa que doa tempo ao capítulo.",
-  botaoLabel: "Conhecer nossos voluntários",
-  // Galeria de quem ocupa as posições do organograma. Não confundir com
+  botaoLabel: "Conhecer a equipe",
+  // "Nossa equipe": quem ocupa as posições do organograma. Não confundir com
   // `/voluntariado`, que explica o programa e leva às vagas abertas.
   botaoHref: "/quem-somos/voluntarios",
 };

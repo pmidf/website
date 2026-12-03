@@ -100,6 +100,54 @@ export const assets = {
   },
 
   /**
+   * Retratos da página Nossa equipe (`/quem-somos/voluntarios`), usados em
+   * `content/voluntarios.ts`.
+   *
+   * Fotos de perfil do LinkedIn, versionadas aqui porque as URLs do
+   * `media.licdn.com` são assinadas e expiram. Todas com 200px de lado, o
+   * dobro do maior retrato da página (96px), para telas 2×. Ajustes feitos
+   * na conversão:
+   * - Antônio: era de corpo inteiro; recortada no rosto, para continuar
+   *   reconhecível no card de 52px.
+   * - Lucelino: o original já vinha recortado em círculo sobre branco;
+   *   recortada por dentro desse círculo, para não sobrar branco na borda.
+   * - Renata: o original tinha uma moldura escura de 1px; aparada.
+   *
+   * Quem não tem arquivo aqui aparece com as iniciais (`ui/Avatar`).
+   */
+  voluntarios: {
+    // Diretoria
+    matheusRocha: "/assets/paginas/voluntarios/matheus-rocha.webp",
+    anaLima: "/assets/paginas/voluntarios/ana-lima.webp",
+    cristinaDuarte: "/assets/paginas/voluntarios/cristina-duarte.webp",
+    vitorFeijo: "/assets/paginas/voluntarios/vitor-feijo.webp",
+    karinaBatista: "/assets/paginas/voluntarios/karina-batista.webp",
+    luizClemencio: "/assets/paginas/voluntarios/luiz-clemencio.webp",
+    andreLuiz: "/assets/paginas/voluntarios/andre-luiz.webp",
+    renataMarra: "/assets/paginas/voluntarios/renata-marra.webp",
+    ricardoAndre: "/assets/paginas/voluntarios/ricardo-andre.webp",
+    lucelinoDeSousa: "/assets/paginas/voluntarios/lucelino-de-sousa.webp",
+    wandaMarques: "/assets/paginas/voluntarios/wanda-marques.webp",
+    anaSometes: "/assets/paginas/voluntarios/ana-sometes.webp",
+    // Comitê de Governo
+    lilianCampos: "/assets/paginas/voluntarios/lilian-campos.webp",
+    reginaDeLimaCavalcante: "/assets/paginas/voluntarios/regina-de-lima-cavalcante.webp",
+    thacianaCerqueira: "/assets/paginas/voluntarios/thaciana-cerqueira.webp",
+    ritaSousa: "/assets/paginas/voluntarios/rita-sousa.webp",
+    margarethFabiolaSantosCarneiro:
+      "/assets/paginas/voluntarios/margareth-fabiola-santos-carneiro.webp",
+    ericaQuintelaSmith: "/assets/paginas/voluntarios/erica-quintela-smith.webp",
+    antonioHenriqueDuarte: "/assets/paginas/voluntarios/antonio-henrique-duarte.webp",
+    patriciaBaldezAmericoMinervino:
+      "/assets/paginas/voluntarios/patricia-baldez-americo-minervino.webp",
+    lucianaMunizCosta: "/assets/paginas/voluntarios/luciana-muniz-costa.webp",
+    tiagoChavesOliveira: "/assets/paginas/voluntarios/tiago-chaves-oliveira.webp",
+    julianaSousaNogueira: "/assets/paginas/voluntarios/juliana-sousa-nogueira.webp",
+    rodrigoTeruya: "/assets/paginas/voluntarios/rodrigo-teruya.webp",
+    michelCamelo: "/assets/paginas/voluntarios/michel-camelo.webp",
+  },
+
+  /**
    * Fotos da página Filiação — uma por seção, todas 4:3.
    *
    * Antes as três seções repetiam a mesma arte quadrada recortada em círculo.

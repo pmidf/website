@@ -1,29 +1,46 @@
 import type { Metadata } from "next";
 
-import { CtaFinal, Galeria, Hero } from "@/components/voluntarios";
+import {
+  ComiteGoverno,
+  Conselho,
+  CtaFinal,
+  Diretoria,
+  Hero,
+  NavegacaoSecoes,
+} from "@/components/voluntarios";
+import { SECOES } from "@/content/voluntarios";
+import { archivoTitulo as archivo, interCorpo as inter } from "@/styles/fontes";
 
 export const metadata: Metadata = {
-  title: "Nossos voluntários",
+  title: "Nossa equipe",
   description:
-    "Conheça os voluntários que conduzem as diretorias, conselhos e comitês do PMI Distrito Federal.",
+    "Conheça a diretoria, os conselhos e o Comitê de Governo do PMI Distrito Federal — os voluntários que conduzem o capítulo na gestão 2025-2026.",
   alternates: { canonical: "/quem-somos/voluntarios" },
 };
 
 /**
- * Galeria de voluntários — destino do botão "voluntários" da seção Organograma
- * em Quem Somos.
+ * "Nossa equipe" — submenu de Sobre no Header e destino do botão da seção
+ * Organograma em Quem Somos.
  *
  * Fica sob `/quem-somos/` porque é isso que ela é: um desdobramento da página
- * institucional. A URL espelha a trilha de navegação — ver `content/rotas.ts`.
+ * institucional. A URL continua `/voluntarios` (já indexada) mesmo com o nome
+ * novo — ver `content/rotas.ts`.
  *
  * Não confundir com `/voluntariado`, que explica o programa e leva às vagas:
  * aqui são as pessoas; lá, o convite.
+ *
+ * Mesmas famílias e variáveis (título / corpo) de Eventos, DGPIS e Notícias.
  */
-export default function VoluntariosPage() {
+export default function NossaEquipePage() {
   return (
-    <div className="min-h-screen bg-[#F8F5F0]">
+    <div
+      className={`${archivo.variable} ${inter.variable} min-h-screen bg-[#F8F5F0] font-[family-name:var(--font-corpo)]`}
+    >
       <Hero />
-      <Galeria />
+      <NavegacaoSecoes secoes={SECOES} />
+      <Diretoria />
+      <Conselho />
+      <ComiteGoverno />
       <CtaFinal />
     </div>
   );

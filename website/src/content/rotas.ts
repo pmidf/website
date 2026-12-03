@@ -36,7 +36,7 @@ export const INICIO: Rota = { href: "/", label: "Início" };
 export const ROTAS: Rota[] = [
   { href: "/quem-somos", label: "Quem somos" },
   { href: "/quem-somos/presidentes", label: "Presidentes", pai: "/quem-somos" },
-  { href: "/quem-somos/voluntarios", label: "Nossos voluntários", pai: "/quem-somos" },
+  { href: "/quem-somos/voluntarios", label: "Nossa equipe", pai: "/quem-somos" },
   { href: "/filiacao", label: "Filiação" },
   { href: "/voluntariado", label: "Voluntariado" },
   { href: "/student-club", label: "Student Club" },

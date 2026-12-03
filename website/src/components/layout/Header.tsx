@@ -33,6 +33,7 @@ const MENU_ITEMS: MenuItem[] = [
     label: "Sobre",
     children: [
       { label: "Quem somos", href: "/quem-somos" },
+      { label: "Nossa equipe", href: "/quem-somos/voluntarios" },
       { label: "Filiação", href: "/filiacao" },
       { label: "Voluntariado", href: "/voluntariado" },
       { label: "Student Club", href: "/student-club" },

@@ -40,6 +40,32 @@ public/assets/
     │   ├── lucas-ramalho-maciel.webp    400 × 400
     │   ├── erik-ferraz.webp             200 × 200 · original já era 200px
     │   └── flavio-almeida-batista.webp  400 × 400 · fundo transparente
+    ├── voluntarios/           retratos da página Nossa equipe (LinkedIn), todos 200 × 200
+    │   ├── matheus-rocha.webp                      Diretoria · Presidente
+    │   ├── ana-lima.webp                           Diretoria · Vice-presidente
+    │   ├── cristina-duarte.webp                    Diretoria · Administração
+    │   ├── vitor-feijo.webp                        Diretoria · Comunicação e TI
+    │   ├── karina-batista.webp                     Diretoria · Educação
+    │   ├── luiz-clemencio.webp                     Diretoria · Engajamento
+    │   ├── andre-luiz.webp                         Diretoria · Engajamento
+    │   ├── renata-marra.webp                       Diretoria · Eventos · moldura de 1px aparada
+    │   ├── ricardo-andre.webp                      Diretoria · Certificação
+    │   ├── lucelino-de-sousa.webp                  Diretoria · Certificação · recortada por dentro do círculo original
+    │   ├── wanda-marques.webp                      Diretoria · Projetos Sociais
+    │   ├── ana-sometes.webp                        Diretoria · Student Club
+    │   ├── lilian-campos.webp                      Comitê de Governo · liderança
+    │   ├── regina-de-lima-cavalcante.webp          Comitê de Governo
+    │   ├── thaciana-cerqueira.webp                 Comitê de Governo
+    │   ├── rita-sousa.webp                         Comitê de Governo
+    │   ├── margareth-fabiola-santos-carneiro.webp  Comitê de Governo
+    │   ├── erica-quintela-smith.webp               Comitê de Governo
+    │   ├── antonio-henrique-duarte.webp            Comitê de Governo · recortado no rosto
+    │   ├── patricia-baldez-americo-minervino.webp  Comitê de Governo
+    │   ├── luciana-muniz-costa.webp                Comitê de Governo
+    │   ├── tiago-chaves-oliveira.webp              Comitê de Governo
+    │   ├── juliana-sousa-nogueira.webp             Comitê de Governo
+    │   ├── rodrigo-teruya.webp                     Comitê de Governo
+    │   └── michel-camelo.webp                      Comitê de Governo
     ├── filiacao/
     │   └── foto-evento.webp    572 × 572 · foto recortada em círculo, repetida em 3 seções
     └── voluntariado/

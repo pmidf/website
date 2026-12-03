@@ -382,22 +382,70 @@ export type DepoimentoEstudante = {
   foto?: string;
 };
 
-/* --- Galeria de voluntários ----------------------------------------------- */
+/* --- Nossa equipe (`/quem-somos/voluntarios`) ----------------------------- */
 
 /**
- * Pessoa listada em `/voluntarios`.
+ * Pessoa da equipe do capítulo.
  *
- * `foto` e `linkedin` são opcionais: a galeria é alimentada aos poucos, e um
- * voluntário sem foto entra com avatar de iniciais em vez de ficar de fora.
- * `diretoria` é o que agrupa os cards — o mesmo recorte do organograma da
- * página Quem Somos.
+ * `foto` e `linkedin` são opcionais: a página é alimentada aos poucos, e quem
+ * ainda não tem foto entra com avatar de iniciais em vez de ficar de fora.
  */
-export type Voluntario = {
+export type MembroEquipe = {
   nome: string;
-  papel: string;
-  diretoria: string;
   foto?: string;
   linkedin?: string;
+};
+
+/**
+ * Uma posição do organograma.
+ *
+ * Sem `pessoa`, é uma vaga aberta — as posições "EM BREVE" da arte. Elas
+ * aparecem na página como convite para o VEP, em vez de sumirem: o vazio
+ * também informa quem quer se voluntariar.
+ *
+ * `eleita` marca as "Posições eleitas" da legenda do organograma.
+ */
+export type Posicao = {
+  cargo: string;
+  pessoa?: MembroEquipe;
+  eleita?: boolean;
+};
+
+/**
+ * Uma coluna do organograma: a diretoria de uma área e os adjuntos logo
+ * abaixo dela. `rotuloAdjuntos` nomeia o segundo nível (padrão: "Diretoria
+ * adjunta"; no Student Club, "Vice-presidência"). `studentClub` muda só a
+ * cor — é a cor própria que o Student Club tem na legenda.
+ */
+export type AreaDiretoria = {
+  nome: string;
+  diretoria: Posicao;
+  adjuntos: Posicao[];
+  rotuloAdjuntos?: string;
+  studentClub?: boolean;
+};
+
+/** Pessoa de um conselho; `eleita` marca quem ocupa posição eleita. */
+export type MembroConselho = MembroEquipe & { eleita?: boolean };
+
+/** Conselho, com a frase que explica o papel dele e quem o compõe. */
+export type Conselho = { nome: string; descricao: string; membros: MembroConselho[] };
+
+/**
+ * Membro do Comitê de Governo.
+ *
+ * `orgao` é o nome curto (a sigla, quando há); `orgaoNome`, o nome por
+ * extenso, para o `title` da sigla. `poder` é o recorte da planilha do
+ * comitê ("Legislativo", "Estatais"…).
+ *
+ * Contato (telefone, e-mail) fica de fora de propósito: a planilha de origem
+ * tem, o site não publica.
+ */
+export type MembroComiteGoverno = MembroEquipe & {
+  cargo?: string;
+  orgao: string;
+  orgaoNome?: string;
+  poder: string;
 };
 
 /* --- Palestrantes de evento ----------------------------------------------- */
