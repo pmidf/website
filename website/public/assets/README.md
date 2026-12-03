@@ -58,13 +58,11 @@ public/assets/
     │   ├── ana-lima.webp                           Diretoria · Vice-presidente
     │   ├── cristina-duarte.webp                    Diretoria · Administração
     │   ├── vitor-feijo.webp                        Diretoria · Comunicação e TI
-    │   ├── karina-batista.webp                     Diretoria · Educação
     │   ├── luiz-clemencio.webp                     Diretoria · Engajamento
     │   ├── andre-luiz.webp                         Diretoria · Engajamento
     │   ├── renata-marra.webp                       Diretoria · Eventos · moldura de 1px aparada
     │   ├── ricardo-andre.webp                      Diretoria · Certificação
     │   ├── lucelino-de-sousa.webp                  Diretoria · Certificação · recortada por dentro do círculo original
-    │   ├── wanda-marques.webp                      Diretoria · Projetos Sociais
     │   ├── ana-sometes.webp                        Diretoria · Student Club
     │   ├── hugo-de-melo.webp                       Diretoria · Student Club
     │   ├── lilian-campos.webp                      Comitê de Governo · liderança

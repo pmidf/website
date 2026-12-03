@@ -1,7 +1,6 @@
-import { FaArrowUpRightFromSquare, FaLinkedinIn, FaPlus } from "react-icons/fa6";
+import { FaLinkedinIn } from "react-icons/fa6";
 
 import { Avatar } from "@/components/ui/Avatar";
-import { URL_VEP } from "@/content/voluntariado";
 import type { SecaoId } from "@/content/voluntarios";
 import { cn } from "@/lib/utils";
 import type { MembroEquipe, Posicao } from "@/types";
@@ -91,54 +90,17 @@ export function Retrato({
   );
 }
 
-/**
- * Uma linha do organograma: a pessoa que ocupa a posição, ou a vaga aberta.
- *
- * A vaga é um link para o VEP — o lugar vazio vira convite. O nome acessível
- * diz qual é a vaga, porque "Candidatar-se" repetido catorze vezes não
- * distingue uma da outra para quem navega por lista de links.
- */
+/** Uma linha do organograma: retrato, nome, cargo e, se houver, selo e LinkedIn. */
 export function LinhaPosicao({
   posicao,
-  contexto,
   tamanho,
   cor,
 }: {
   posicao: Posicao;
-  /** Onde a posição fica ("Governança — Diretoria adjunta"), para o nome acessível da vaga. */
-  contexto: string;
   tamanho: number;
   cor: string;
 }) {
   const { pessoa } = posicao;
-
-  if (!pessoa) {
-    return (
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          style={{ width: tamanho + 10, height: tamanho + 10 }}
-          className="flex shrink-0 items-center justify-center rounded-full border-2 border-dashed border-[#200F3B]/20 text-[#200F3B]/35"
-        >
-          <FaPlus className="h-3.5 w-3.5" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-[14px] font-semibold text-[#5C546E]">Vaga aberta</p>
-          <p className="text-[13px] leading-snug text-[#5C546E]/80">{posicao.cargo}</p>
-          <a
-            href={URL_VEP}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Candidatar-se à vaga aberta de ${contexto}: ${posicao.cargo} (VEP, abre em nova aba)`}
-            className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4F17A8] underline-offset-4 transition hover:text-[#FF610F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F17A8]"
-          >
-            Candidatar-se
-            <FaArrowUpRightFromSquare aria-hidden className="h-2.5 w-2.5" />
-          </a>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="flex items-center gap-3">

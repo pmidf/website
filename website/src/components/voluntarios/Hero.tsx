@@ -26,7 +26,6 @@ const LEGENDA = [
 const NUMEROS = [
   { valor: TOTAL_PESSOAS, legenda: "pessoas na equipe" },
   { valor: TOTAIS.areas, legenda: "áreas na diretoria" },
-  { valor: TOTAIS.vagas, legenda: "vagas abertas", destaque: true },
 ];
 
 export function Hero() {
@@ -74,19 +73,18 @@ export function Hero() {
             </span>
           </div>
 
-          <dl className="mt-10 grid max-w-[560px] grid-cols-3 gap-4 border-t border-white/15 pt-8">
+          <dl className="mt-10 grid max-w-[560px] grid-cols-2 gap-4 border-t border-white/15 pt-8">
             {NUMEROS.map((numero) => (
               <div key={numero.legenda}>
                 <dt className="sr-only">{numero.legenda}</dt>
                 <dd>
-                  <span
-                    className={`block font-[family-name:var(--font-titulo)] text-[34px] font-extrabold leading-none lg:text-[44px] ${
-                      numero.destaque ? "text-[#FF610F]" : "text-white"
-                    }`}
-                  >
+                  <span className="block font-[family-name:var(--font-titulo)] text-[34px] font-extrabold leading-none text-white lg:text-[44px]">
                     {numero.valor}
                   </span>
-                  <span aria-hidden className="mt-2 block text-[13px] leading-snug text-white/70 lg:text-[14px]">
+                  <span
+                    aria-hidden
+                    className="mt-2 block text-[13px] leading-snug text-white/70 lg:text-[14px]"
+                  >
                     {numero.legenda}
                   </span>
                 </dd>
@@ -111,7 +109,6 @@ export function Hero() {
                   nome={pessoa.nome}
                   foto={pessoa.foto}
                   tamanho={TAMANHOS[indice % TAMANHOS.length]}
-                 
                 />
               </span>
             ))}

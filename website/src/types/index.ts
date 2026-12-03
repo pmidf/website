@@ -399,29 +399,27 @@ export type MembroEquipe = {
 };
 
 /**
- * Uma posição do organograma.
- *
- * Sem `pessoa`, é uma vaga aberta — as posições "EM BREVE" da arte. Elas
- * aparecem na página como convite para o VEP, em vez de sumirem: o vazio
- * também informa quem quer se voluntariar.
+ * Uma posição do organograma, sempre com quem a ocupa: vagas abertas não são
+ * publicadas na página.
  *
  * `eleita` marca as "Posições eleitas" da legenda do organograma.
  */
 export type Posicao = {
   cargo: string;
-  pessoa?: MembroEquipe;
+  pessoa: MembroEquipe;
   eleita?: boolean;
 };
 
 /**
  * Uma coluna do organograma: a diretoria de uma área e os adjuntos logo
- * abaixo dela. `rotuloAdjuntos` nomeia o segundo nível (padrão: "Diretoria
+ * abaixo dela. Sem `diretoria`, a área mostra só os adjuntos; `adjuntos` pode
+ * ser vazio. `rotuloAdjuntos` nomeia o segundo nível (padrão: "Diretoria
  * adjunta"; no Student Club, "Vice-presidência"). `studentClub` muda só a
  * cor — é a cor própria que o Student Club tem na legenda.
  */
 export type AreaDiretoria = {
   nome: string;
-  diretoria: Posicao;
+  diretoria?: Posicao;
   adjuntos: Posicao[];
   rotuloAdjuntos?: string;
   studentClub?: boolean;

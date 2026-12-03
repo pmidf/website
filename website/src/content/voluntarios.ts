@@ -12,8 +12,11 @@ import type { AreaDiretoria, Conselho, MembroComiteGoverno, MembroEquipe, Posica
  *
  * - **Diretoria**: do organograma da gestão 2025-2026
  *   (`public/assets/paginas/quem-somos/organograma.webp`). Cada área abaixo é
- *   uma coluna da arte: a diretoria no alto, os adjuntos embaixo. As posições
- *   "EM BREVE" viram vagas abertas (`pessoa` ausente) — nenhum nome inventado.
+ *   uma coluna da arte: a diretoria no alto, os adjuntos embaixo. Só entra
+ *   quem está na equipe: posição sem pessoa não aparece (decisão de dez/2026 —
+ *   antes as vagas abertas eram listadas). Área que fica sem ninguém sai da
+ *   lista; área sem diretor mostra só os adjuntos. Karina Batista e Wanda
+ *   Marques saíram da equipe em dez/2026.
  *   As "Posições eleitas" da legenda são Matheus, Ana, Cristina e Robério.
  * - **Conselhos**: composição informada pela gestão em dez/2026 (Fiscal com
  *   três membros, todos eleitos; Consultivo com quatro).
@@ -42,7 +45,7 @@ export const DIRETORIA_INTRO = {
   eyebrow: "Diretoria",
   titulo: "Quem conduz o capítulo",
   descricao:
-    "Toda a diretoria do PMI-DF é voluntária. Cada área tem uma diretoria e adjuntos que cuidam de frentes específicas — e as posições ainda abertas estão aqui também, à espera de quem queira assumir.",
+    "Toda a diretoria do PMI-DF é voluntária. Cada área reúne diretores e adjuntos que cuidam de frentes específicas do capítulo.",
 };
 
 /** Presidência — o topo do organograma. */
@@ -80,18 +83,15 @@ export const AREAS: AreaDiretoria[] = [
       },
       eleita: true,
     },
-    adjuntos: [{ cargo: "Administração" }],
+    adjuntos: [],
   },
   {
     nome: "Governança",
-    diretoria: { cargo: "Diretoria" },
-    adjuntos: [{ cargo: "PMO" }, { cargo: "Jurídico", pessoa: { nome: "Thiago Lopes" } }],
+    adjuntos: [{ cargo: "Jurídico", pessoa: { nome: "Thiago Lopes" } }],
   },
   {
     nome: "Comunicação e TI",
-    diretoria: { cargo: "Diretoria" },
     adjuntos: [
-      { cargo: "Comunicação" },
       {
         cargo: "Tecnologia",
         pessoa: {
@@ -100,26 +100,6 @@ export const AREAS: AreaDiretoria[] = [
           linkedin: "https://www.linkedin.com/in/vitorfleonardo/",
         },
       },
-    ],
-  },
-  {
-    nome: "Relações Institucionais",
-    diretoria: { cargo: "Diretoria" },
-    adjuntos: [{ cargo: "Governo" }, { cargo: "Parcerias" }],
-  },
-  {
-    nome: "Educação",
-    diretoria: { cargo: "Diretoria" },
-    adjuntos: [
-      {
-        cargo: "Educação",
-        pessoa: {
-          nome: "Karina Batista",
-          foto: assets.voluntarios.karinaBatista,
-          linkedin: "https://www.linkedin.com/in/karina-batista/",
-        },
-      },
-      { cargo: "Mercado Universitário" },
     ],
   },
   {
@@ -133,7 +113,6 @@ export const AREAS: AreaDiretoria[] = [
       },
     },
     adjuntos: [
-      { cargo: "Filiação" },
       {
         cargo: "Voluntariado",
         pessoa: {
@@ -154,7 +133,7 @@ export const AREAS: AreaDiretoria[] = [
         linkedin: "https://www.linkedin.com/in/renatamarra/",
       },
     },
-    adjuntos: [{ cargo: "Eventos" }],
+    adjuntos: [],
   },
   {
     nome: "Certificação",
@@ -179,18 +158,7 @@ export const AREAS: AreaDiretoria[] = [
   },
   {
     nome: "Projetos Sociais",
-    diretoria: {
-      cargo: "Diretoria",
-      pessoa: {
-        nome: "Wanda Marques",
-        foto: assets.voluntarios.wandaMarques,
-        linkedin: "https://www.linkedin.com/in/wandamarques/",
-      },
-    },
-    adjuntos: [
-      { cargo: "Impacto Social" },
-      { cargo: "DE&I", pessoa: { nome: "Natasha Rodrigues" } },
-    ],
+    adjuntos: [{ cargo: "DE&I", pessoa: { nome: "Natasha Rodrigues" } }],
   },
   {
     nome: "Student Club",
@@ -411,20 +379,17 @@ export const COMITE_MEMBROS: MembroComiteGoverno[] = [
 
 const posicoesDiretoria: Posicao[] = [
   ...EXECUTIVA,
-  ...AREAS.flatMap((area) => [area.diretoria, ...area.adjuntos]),
+  ...AREAS.flatMap((area) => [...(area.diretoria ? [area.diretoria] : []), ...area.adjuntos]),
 ];
-
-const ocupadas = (lista: Posicao[]) => lista.filter((posicao) => posicao.pessoa);
 
 /** Instituições distintas do comitê, na ordem em que aparecem. */
 export const COMITE_INSTITUICOES = [...new Set(COMITE_MEMBROS.map((membro) => membro.orgao))];
 
 export const TOTAIS = {
-  diretoria: ocupadas(posicoesDiretoria).length,
-  vagas: posicoesDiretoria.length - ocupadas(posicoesDiretoria).length,
+  diretoria: posicoesDiretoria.length,
   areas: AREAS.length,
   conselho: membrosConselho.length,
-  comite: COMITE_MEMBROS.length + (COMITE_LIDERANCA.pessoa ? 1 : 0),
+  comite: COMITE_MEMBROS.length + 1, // + a liderança
 };
 
 export const TOTAL_PESSOAS = TOTAIS.diretoria + TOTAIS.conselho + TOTAIS.comite;
@@ -445,14 +410,9 @@ const TROCAS_NO_MOSAICO: [string, string][] = [
 
 /** Todas as pessoas, na ordem da página. */
 const pessoasEmOrdem: { pessoa: MembroEquipe; secao: SecaoId }[] = [
-  ...ocupadas(posicoesDiretoria).map((p) => ({
-    pessoa: p.pessoa!,
-    secao: "diretoria" as const,
-  })),
+  ...posicoesDiretoria.map(({ pessoa }) => ({ pessoa, secao: "diretoria" as const })),
   ...membrosConselho.map((pessoa) => ({ pessoa, secao: "conselho" as const })),
-  ...(COMITE_LIDERANCA.pessoa
-    ? [{ pessoa: COMITE_LIDERANCA.pessoa, secao: "comite-de-governo" as const }]
-    : []),
+  { pessoa: COMITE_LIDERANCA.pessoa, secao: "comite-de-governo" },
   ...COMITE_MEMBROS.map((pessoa) => ({
     pessoa,
     secao: "comite-de-governo" as const,
@@ -491,7 +451,7 @@ export const SECOES: { id: SecaoId; rotulo: string; total: number }[] = [
 export const CTA_FINAL = {
   titulo: "Quer fazer parte da equipe?",
   descricao:
-    "As vagas de voluntariado do capítulo — inclusive as posições abertas desta página — são publicadas no VEP, o portal de engajamento do PMI. Escolha uma área, candidate-se e venha construir o PMI-DF com a gente.",
+    "As vagas de voluntariado do capítulo são publicadas no VEP, o portal de engajamento do PMI. Escolha uma área, candidate-se e venha construir o PMI-DF com a gente.",
   ctaLabel: "Ver vagas abertas",
   ctaSecundarioLabel: "Como funciona o voluntariado",
   ctaSecundarioHref: "/voluntariado",

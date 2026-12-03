@@ -142,13 +142,11 @@ export const assets = {
     anaLima: "/assets/paginas/voluntarios/ana-lima.webp",
     cristinaDuarte: "/assets/paginas/voluntarios/cristina-duarte.webp",
     vitorFeijo: "/assets/paginas/voluntarios/vitor-feijo.webp",
-    karinaBatista: "/assets/paginas/voluntarios/karina-batista.webp",
     luizClemencio: "/assets/paginas/voluntarios/luiz-clemencio.webp",
     andreLuiz: "/assets/paginas/voluntarios/andre-luiz.webp",
     renataMarra: "/assets/paginas/voluntarios/renata-marra.webp",
     ricardoAndre: "/assets/paginas/voluntarios/ricardo-andre.webp",
     lucelinoDeSousa: "/assets/paginas/voluntarios/lucelino-de-sousa.webp",
-    wandaMarques: "/assets/paginas/voluntarios/wanda-marques.webp",
     anaSometes: "/assets/paginas/voluntarios/ana-sometes.webp",
     hugoDeMelo: "/assets/paginas/voluntarios/hugo-de-melo.webp",
     // Comitê de Governo

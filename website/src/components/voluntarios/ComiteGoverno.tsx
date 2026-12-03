@@ -81,26 +81,24 @@ export function ComiteGoverno() {
         </p>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr]">
-          {lideranca && (
-            <div className="relative flex flex-col justify-center overflow-hidden rounded-[24px] bg-[linear-gradient(125deg,#841E04_0%,#B3261E_100%)] p-7 text-white lg:p-8">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -bottom-14 -right-10 h-40 w-40 rounded-full bg-[#FF610F]/35"
-              />
-              <div className="relative flex items-center gap-5">
-                <Retrato pessoa={lideranca} tamanho={84} cor="rgba(255,255,255,0.85)" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-white/75">
-                    {COMITE_LIDERANCA.cargo}
-                  </p>
-                  <p className="mt-1 font-[family-name:var(--font-titulo)] text-[24px] font-extrabold leading-tight">
-                    {lideranca.nome}
-                  </p>
-                </div>
-                <LinkLinkedin pessoa={lideranca} sobreFundoEscuro />
+          <div className="relative flex flex-col justify-center overflow-hidden rounded-[24px] bg-[linear-gradient(125deg,#841E04_0%,#B3261E_100%)] p-7 text-white lg:p-8">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-14 -right-10 h-40 w-40 rounded-full bg-[#FF610F]/35"
+            />
+            <div className="relative flex items-center gap-5">
+              <Retrato pessoa={lideranca} tamanho={84} cor="rgba(255,255,255,0.85)" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-white/75">
+                  {COMITE_LIDERANCA.cargo}
+                </p>
+                <p className="mt-1 font-[family-name:var(--font-titulo)] text-[24px] font-extrabold leading-tight">
+                  {lideranca.nome}
+                </p>
               </div>
+              <LinkLinkedin pessoa={lideranca} sobreFundoEscuro />
             </div>
-          )}
+          </div>
 
           <div className="rounded-[24px] bg-white p-7 shadow-[0_2px_10px_rgba(32,15,59,0.07)] lg:p-8">
             <h3 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#5C546E]">
