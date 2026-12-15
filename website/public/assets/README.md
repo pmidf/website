@@ -52,7 +52,11 @@ public/assets/
     │   ├── ricardo-assis.webp           400 × 400
     │   ├── thalyta-cabral.webp          400 × 400 · borda transparente aparada
     │   ├── larissa-sampaio.webp         400 × 400
-    │   └── dalton-leca.webp             400 × 400
+    │   ├── dalton-leca.webp             400 × 400
+    │   ├── romulo-santos.webp           200 × 200 · original já era 200px
+    │   ├── karen-calixto.webp           400 × 400
+    │   ├── maria-claudia-nunes.webp     400 × 400
+    │   └── david-borges.webp            400 × 400 · borda transparente aparada
     ├── voluntarios/           retratos da página Nossa equipe (LinkedIn), todos 200 × 200
     │   ├── matheus-rocha.webp                      Diretoria · Presidente
     │   ├── ana-lima.webp                           Diretoria · Vice-presidente

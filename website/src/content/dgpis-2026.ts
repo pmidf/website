@@ -129,4 +129,45 @@ export const PALESTRANTES: Palestrante[] = [
     bio: "Acredito que projetos transformam realidades quando as pessoas se sentem seguras, engajadas e felizes. Head de Estratégia, Processos e Agilidade e voluntário no Instituto Bancorbrás, conecto planejamento e execução. PMP® e Management 3.0®, autor de “Rindo para Não Chorar”, uso o humor para criar ambientes leves e mostrar que medir impacto e cuidar de gente andam juntos.",
     linkedin: "https://www.linkedin.com/in/daltonleca",
   },
+  // Os cinco abaixo chegaram sem cargo: o que aparece foi tirado da própria bio.
+  {
+    id: "romulo-santos",
+    foto: assets.dgpis2026.romuloSantos,
+    nome: "Rômulo Santos",
+    cargo: "Assessor de Projetos no Instituto Cooperforte",
+    bio: "Sou assessor de projetos no Instituto Cooperforte, com nove anos de experiência em gestão de projetos sociais, seleção de organizações e avaliação de impacto. Atuo com investimento social privado e fortalecimento de organizações da sociedade civil. Graduado em Segurança da Informação (IESB), MBA em Gestão de Projetos e Metodologias Ágeis (PUCRS), certificado PMD Pro e PSM I.",
+    linkedin: "https://www.linkedin.com/in/r%C3%B4mulo-santos-76b656110/",
+  },
+  {
+    id: "karen-calixto",
+    foto: assets.dgpis2026.karenCalixto,
+    nome: "Karen Calixto",
+    cargo: "Gestora de projetos e comunidades",
+    bio: "Educadora, gestora de projetos e comunidades com mais de 6 anos no Terceiro Setor. Em sua atuação, conecta juventudes, cultura e vivência territorial a oportunidades reais de desenvolvimento comunitário.",
+    linkedin: "https://www.linkedin.com/in/karen-calixto/",
+  },
+  {
+    id: "maria-claudia-nunes",
+    foto: assets.dgpis2026.mariaClaudiaNunes,
+    nome: "Maria Cláudia Nunes",
+    cargo: "Consultora de projetos e captação de recursos",
+    bio: "Há mais de 17 anos atua com projetos, inovação e propriedade intelectual, com experiência em políticas públicas de desenvolvimento industrial e territorial. Consultora, estrutura projetos e capta recursos para organizações como a Rede Feminina de Combate ao Câncer de Brasília. Mestre em Propriedade Intelectual (Turim), especialista em Gestão de Projetos, formada em Marketing.",
+    linkedin: "https://www.linkedin.com/in/mariaclaudianunes/",
+  },
+  {
+    id: "david-borges",
+    foto: assets.dgpis2026.davidBorges,
+    nome: "David Borges",
+    cargo: "Diretor Executivo do Impact Hub Brasília",
+    bio: "David Borges é economista e diretor executivo do Impact Hub Brasília, onde lidera desenvolvimento de negócios, parcerias e programas de inovação aberta com o setor público, incluindo a parceria com a Enap. É cofundador da Casula Hub, holding de negócios de impacto, e apoia o desenvolvimento de Impact Hubs em Goiânia, João Pessoa, Recife, Fortaleza e Belém.",
+    linkedin: "https://www.linkedin.com/in/dborges/",
+  },
+  {
+    // Sem foto: só recebemos o LinkedIn.
+    id: "gislane-pereira-santana",
+    nome: "Gislane Pereira Santana",
+    cargo: "Diretor de Transformação Social na Assespro-DF",
+    bio: "Doutor pela Universidade de Brasília (UnB). Diretor de transformação social na Assespro-DF, Brasil Startup e Instituto Illuminante. Diretor financeiro no Sindesei. Coordenador de projetos de inclusão digital e social. Representante nas câmaras de inovação e economia criativa da Fecomércio, no CODESE e no Ecossistema de Inovação do DF, no Sebrae.",
+    linkedin: "https://www.linkedin.com/in/gislane-santana-935b2134/",
+  },
 ];
