@@ -268,7 +268,11 @@ export const assets = {
 
   /** Artes exclusivas do Student Club. */
   studentClub: {
-    /** Estudantes do clube em um encontro presencial. Foto inteira, 16:9. */
+    /**
+     * Estudantes do clube em um encontro presencial (foto de dez/2026). Foto
+     * inteira, 4:3, sem recorte: em 16:9 cortaria cabeças ou os pés de quem
+     * está sentado.
+     */
     estudantes: "/assets/paginas/student-club/estudantes.webp",
 
     /**

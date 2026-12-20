@@ -14,7 +14,7 @@ export const O_QUE_E = {
     src: assets.studentClub.estudantes,
     alt: 'Estudantes do PMI-DF Student Club reunidos em um encontro do clube',
     largura: 1400,
-    altura: 788,
+    altura: 1050,
   },
 };
 
